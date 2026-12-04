@@ -1,0 +1,40 @@
+A classic problem occurs in Spring is while injecting multiple beans in a single attempt.
+Spring does not know which bean should get extra important rather than 1000s of beans created.
+
+Example:
+
+Repository class -> ShareTitleRepository -> ShareEmailRepository
+
+public interface ShareRepository {
+
+    void saveShare(String title, String recipient);
+
+}
+
+This repository contains the implementation of method but not fully implemented also called as abstract implementation
+
+@Repository
+@Primary
+public class ShareTitleRepository implements ShareRepository {
+    @Override
+    public void saveShare(String title, String recipient) {
+        System.out.println("Note: " + title);
+        System.out.println("Shared with: " + recipient);
+    }
+}
+
+Here is one class implemented from ShareRepository.
+
+@Repository
+public class ShareEmailRepository implements ShareRepository {
+
+    @Override
+    public void saveShare(String title, String recipient) {
+        System.out.println("Sending via email");
+    }
+
+}
+
+Here is another implemented from the same ShareRepository.
+But if you notice carefully, ShareTitleRepository has @Primary which tells spring to manage this bean first instead of other beans associated with the abstract method...
+

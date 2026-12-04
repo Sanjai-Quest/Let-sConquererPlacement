@@ -1,4 +1,4 @@
-package com.example.learnspringboot;
+package com.example.learnspringboot.BeanLifeCycle;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
