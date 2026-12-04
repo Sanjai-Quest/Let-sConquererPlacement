@@ -1,0 +1,161 @@
+SPRING BEAN AND BEAN LIFECYCLE
+
+In normal java, we create objects manually using the new keyword. But in spring, the object creation and management is handled by the Spring IoC container.
+
+Bean:
+A bean is nothing but a normal java object which is created or registered and managed by the Spring IoC container.
+
+When we use @Service, @Component, @Repository or @RestController, Spring identifies these classes through component scanning and registers their bean definitions.
+
+ApplicationContext:
+When we execute the below line in our main function,
+
+```java
+ApplicationContext context =
+        SpringApplication.run(LearnSpringBootApplication.class, args);
+```
+
+Spring initializes the container and creates the required beans and injects their dependencies.
+
+Suppose we have a controller and service class. Since controller is dependent on service, spring creates the service object and injects it into the controller through constructor DI.
+
+Bean Lifecycle:
+It is nothing but the process of how spring creates, initializes, manages and destroys a bean.
+
+Example workflow:
+
+    Bean Definition
+          |
+    Constructor (Object Creation)
+          |
+    Remaining Dependency Injection
+          |
+    @PostConstruct (Initialization)
+          |
+    Bean Ready to Use
+          |
+    @PreDestroy (Cleanup)
+
+Example:
+
+```java
+@Service
+public class BeanLifeCycleService {
+
+    BeanLifeCycleService() {
+        System.out.println("1. Constructor Called");
+    }
+
+    @PostConstruct
+    public void initializeBean() {
+        System.out.println("2. Bean Initialized");
+    }
+
+    public void createNote() {
+        System.out.println("3. Note Created");
+    }
+
+    @PreDestroy
+    public void beanDestruction() {
+        System.out.println("4. Bean Destroyed");
+    }
+}
+```
+
+When the object is created, the constructor is called first and then after dependency injection, @PostConstruct is called to initialize the bean.
+
+When we stop the application normally, @PreDestroy is called to clean up the resources used by the singleton bean.
+
+Bean Scope:
+
+Bean scope defines when spring should create a new object and when it should reuse an existing object.
+
+There are 6 bean scopes in spring,
+
+    1. Singleton
+    2. Prototype
+    3. Request
+    4. Session
+    5. Application
+    6. WebSocket
+
+1. Singleton:
+
+By default, spring uses singleton scope. Which means spring creates one shared object for a bean definition and uses the same object whenever it is required.
+
+```java
+BeanLifeCycleService service1 =
+        context.getBean(BeanLifeCycleService.class);
+
+BeanLifeCycleService service2 =
+        context.getBean(BeanLifeCycleService.class);
+
+BeanLifeCycleService service3 =
+        new BeanLifeCycleService();
+```
+
+Initially when ApplicationContext is initialized, spring creates one service object.
+
+When we call getBean() for service1 and service2, spring doesn't create separate objects. Instead both are referencing the initially created object.
+
+But for service3, since we are manually creating the object using new keyword, a separate object is created and it is not managed by spring.
+
+    Controller.service --|
+    service1 ------------|---> Object 1
+    service2 ------------|
+
+    service3 ----------------> Object 2
+
+Hence,
+
+    Total service objects = 2
+    Constructor called = 2
+    @PostConstruct called = 1
+    @PreDestroy called = 1
+
+2. Prototype:
+
+Suppose we want spring to create a separate object whenever we request a bean instead of reusing the existing object.
+
+For this we use,
+
+```java
+@Service
+@Scope("prototype")
+public class BeanLifeCycleService {
+}
+```
+
+Now when ApplicationContext is initialized, spring creates one service object since our singleton controller is dependent on service.
+
+Then when we call getBean() for service1, another object is created and similarly for service2.
+
+And finally for service3, we are manually creating another object.
+
+    Controller.service ------> Object 1
+    service1 ----------------> Object 2
+    service2 ----------------> Object 3
+    service3 ----------------> Object 4
+
+Hence,
+
+    Total service objects = 4
+    Constructor called = 4
+    @PostConstruct called = 3
+    @PreDestroy called = 0
+
+The reason why @PreDestroy is not called is because spring creates and initializes prototype beans but doesn't automatically manage their destruction.
+
+Also, creating a service object doesn't create another controller object. Because controller is dependent on service and not the other way around.
+
+Even if the service is prototype scoped, calling the endpoint multiple times doesn't create a new service object since the service was already injected into the singleton controller during its object creation.
+
+The main difference between singleton and prototype is that singleton reuses the existing object whereas prototype creates a new object whenever we request a bean from the container.
+
+
+5.3 IoC vs DI
+Inversion of Control	            Dependency Injection
+Design principle	                Design technique
+Transfers control externally	    Supplies dependencies externally
+Broader concept	                    One way to implement IoC
+Spring container manages objects	Spring injects required objects

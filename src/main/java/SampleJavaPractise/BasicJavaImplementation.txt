@@ -72,5 +72,12 @@ public class NoteShareServiceSample {
     public void createNote(String note) {
         repo.save(note);
     }
-
 }
+
+Using constructor Dependency injection alone doesn't help in coupling. So we have to use interface to create an abstract class which has implementation of method but doesn't contain any implementation inside the method.
+
+So, creating NoteShareRepositorySample as interface which implements void save method with String note as parameter.
+
+And from this Repository, newly created FileShareRepositorySample and DatabaseFileSharingRepoSample are handled. So this increases reusability....
+
+

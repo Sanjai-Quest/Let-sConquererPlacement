@@ -1,9 +1,7 @@
 package SampleJavaPractise;
 
-public class NoteShareRepositorySample {
+public interface NoteShareRepositorySample {
 
-    public void save(String note) {
-        System.out.println("Sharing Note: " + note);
-    }
+    void save(String note);
 
 }
