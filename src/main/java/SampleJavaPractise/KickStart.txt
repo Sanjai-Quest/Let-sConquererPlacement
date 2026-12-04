@@ -1,0 +1,65 @@
+Library:
+
+It is a format/guidelines that you can call whenever u want and offers functionality.
+Example: JQuery
+
+Framework:
+
+A structured system that calls your code and defines the overall architecture.
+Example: Spring framework
+
+Spring:
+
+It is a java framework that provides infrastructure to build enterprise applications.
+
+Java framework that solves the java EE for developer for building enterprise level applications, but it was complex and heavy with configuration.
+
+Provides DI, MVC, Transaction management, Bean management
+
+Spring Boot:
+
+It is built on spring framework which simplifies configuration, embedded server, development, execution of spring applications.
+
+
+------------------------------------------------------------------------------------------------------------------
+
+Main function of Spring Boot:
+
+@SpringBootApplication
+public class NoteShareApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(
+            NoteShareApplication.class, args
+        );
+    }
+}
+
+
+@SpringBootApplication - Meta-annotation combines 3 important spring annotations. Also main entry point for starting the spring applications.
+1. @Configuration - Marks the class as the main source of bean creation for the spring container.
+2. @EnableAutoconfiguration - tells the spring boot to automatically configure the application using the dependencies.
+3. @ComponentScan - which combines 3 spring annotations.
+	1. @Component
+	2. @Service
+	3. @Repository
+	4. @Controller
+
+
+public class NoteShareApplication - it is the main container for variables and methods
+public static void main(String[] args) - main method which helps call spring boot main function or any java codes.
+SpringApplication.run:
+
+It is the static method provided by the spring application,
+	it helps creating the spring Application Context,
+	Helps starting the embedded tomcat server
+	performs auto-configuration for provided dependencies.
+
+NoteShareApplication.class - Tells spring which class to use
+args - passes command line argument to the application.
+
+------------------------------------------------------------------------------------------------------------------
+
+Interview answer: Spring Framework provides the core infrastructure for Java application development, while Spring Boot simplifies building and running Spring applications through auto-configuration, starter dependencies and embedded server support.
+
+------------------------------------------------------------------------------------------------------------------

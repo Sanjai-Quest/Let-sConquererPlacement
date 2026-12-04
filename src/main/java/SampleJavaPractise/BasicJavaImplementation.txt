@@ -1,0 +1,76 @@
+We have 3 classes which demonstrates how java actually works without spring an where normal java lacks to perform good.
+
+In normal java we have wrote this line,
+"private NoteShareRepositorySample repo = new NoteShareRepositorySample();"
+
+But the problem is the dependency for NoteShareRepositorySample is not created automatically. Hence we are creating this manually. But this should be created by service class itself which is called dependency.
+
+Dependency:
+It is a object or component which is responsible for creating another class component which is associated with the current class.
+In simple terms the object has to be created by service class itself instead of manually created using new keyword.
+
+Example workflow:
+Main java
+    |
+service class
+    |
+Repository class
+
+Main java should create dependency or object for service and hence service should create for repository
+
+The problem here arising is Tight coupling.
+suppose if we include PostgreSql or in memory storage and we have to manage the service and repository. But now service internally creating the object for repository which makes the implementation reusability to 0 and thus makes implementing separate implementation.
+
+That's why spring helps in creating a container that helps in create, manage and connect to other components.
+
+Thus we use Dependency Injection in spring framework to sort this problem out.
+DI is a design technique which helps in creating the object externally instead of creating the object internally and causing to subsititute implementation diffulty.
+
+There are 3 types of Di in spring,
+    1. Constructor DI
+    2. Setter DI
+    3. Field DI
+
+1. Constructor DI:
+
+public class NoteShareServiceSample {
+
+    private NoteShareRepositorySample repo;
+
+    NoteShareServiceSample(NoteShareRepository repo) {
+        this.repo = repo;
+    }
+
+    public void createNote(String note) {
+        repo.save(note);
+    }
+}
+
+2. Setter DI:
+
+public class NoteShareServiceSample {
+
+    private NoteShareRepositorySample repo;
+
+    @AutoWired
+    public void setterShare(NoteShareRepositorySample repo) {
+        this.repo = repo;
+    }
+
+    public void createNote(String note) {
+        repo.save(note);
+    }
+}
+
+3. Field DI:
+
+public class NoteShareServiceSample {
+
+    @AutoWired
+    private NoteShareRepositorySample repo;
+
+    public void createNote(String note) {
+        repo.save(note);
+    }
+
+}
